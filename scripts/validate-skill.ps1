@@ -7,7 +7,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 if ([string]::IsNullOrWhiteSpace($SkillRoot)) {
-    $SkillRoot = Join-Path (Split-Path -Parent $PSScriptRoot) 'rdq'
+    $SkillRoot = Join-Path (Split-Path -Parent $PSScriptRoot) 'skills' 'rdq'
 }
 
 $resolvedRoot = (Resolve-Path -LiteralPath $SkillRoot).Path
