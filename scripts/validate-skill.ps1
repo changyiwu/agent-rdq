@@ -109,8 +109,7 @@ if (Test-Path -LiteralPath $skillPath -PathType Leaf) {
             ForEach-Object { $_.Value } |
             Sort-Object -Unique
         foreach ($referencePath in $referencePaths) {
-            $windowsPath = $referencePath.Replace('/', '\')
-            if (-not (Test-Path -LiteralPath (Join-Path $resolvedRoot $windowsPath))) {
+            if (-not (Test-Path -LiteralPath (Join-Path $resolvedRoot $referencePath))) {
                 Add-Failure "Missing referenced file: $referencePath"
             }
         }
