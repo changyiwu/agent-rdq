@@ -37,7 +37,6 @@ agent-rdq/
 │           ├── question-bank.md
 │           └── spec-template.md
 └── scripts/
-    ├── install-four-agents.ps1
     └── validate-skill.ps1
 ```
 

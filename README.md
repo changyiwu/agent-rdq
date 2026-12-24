@@ -40,14 +40,16 @@ AI 沒有做錯任何被交代的事。問題是：**有太多事，根本沒有
 
 ## 支援的 Agent
 
-同一份 runtime 內容安裝到四個位置，不維護四個 fork：
+同一份內容安裝到四家 Agent，不維護四個 fork：
 
-| Agent | Windows Skill 目錄 |
+| Agent | 全域技能目錄 |
 |---|---|
-| Claude Code | `%USERPROFILE%\.claude\skills\rdq` |
-| Codex | `%USERPROFILE%\.agents\skills\rdq` |
-| OpenCode | `%USERPROFILE%\.config\opencode\skills\rdq` |
-| AntiGravity | `%USERPROFILE%\.gemini\config\skills\rdq` |
+| Claude Code | `~/.claude/skills/` |
+| Codex | `~/.agents/skills/` |
+| OpenCode | `~/.config/opencode/skills/` |
+| AntiGravity | `~/.gemini/config/skills/` |
+
+`~` 是家目錄（Windows 為 `%USERPROFILE%`）。
 
 跨 Agent 相容原則：
 
@@ -61,27 +63,9 @@ AI 沒有做錯任何被交代的事。問題是：**有太多事，根本沒有
 
 ## 安裝
 
-### PowerShell 安裝腳本
+把 `skills/rdq/` 整個資料夾複製到上表中你要用的 Agent 的全域技能目錄，複製後是 `<全域技能目錄>/rdq/SKILL.md`。四家都要用就複製四次。
 
-先預覽，不寫入任何 Agent 目錄：
-
-```powershell
-./scripts/install-four-agents.ps1 -WhatIf
-```
-
-確認後安裝四個 Agent：
-
-```powershell
-./scripts/install-four-agents.ps1 -Force
-```
-
-只安裝單一 Agent：
-
-```powershell
-./scripts/install-four-agents.ps1 -Agent Codex -Force
-```
-
-腳本只複製 runtime 必需內容：
+資料夾裡只有執行時需要的三個檔：
 
 ```text
 rdq/
@@ -91,7 +75,7 @@ rdq/
     └── spec-template.md
 ```
 
-README、LICENSE、Git metadata、`AGENTS.md`、`handoff.md`、`CLAUDE.md` 與安裝腳本都留在來源專案，不會混進已安裝 Skill。
+更新時先刪掉舊的 `rdq/` 再整包複製，避免留下已移除的檔案。
 
 ### 驗證來源
 
@@ -192,7 +176,6 @@ agent-rdq/
 │           ├── question-bank.md
 │           └── spec-template.md
 ├── scripts/
-│   ├── install-four-agents.ps1
 │   └── validate-skill.ps1
 ├── AGENTS.md
 ├── handoff.md
@@ -201,7 +184,7 @@ agent-rdq/
 └── LICENSE
 ```
 
-`SKILL.md` 保留核心流程；題庫與規格卡細節放在 `references/`，只在需要時載入。安裝腳本只配送 runtime 必需檔案。
+`SKILL.md` 保留核心流程；題庫與規格卡細節放在 `references/`，只在需要時載入。
 
 Skill 本體集中在 `skills/rdq/`，與專案基礎建設（README、LICENSE、`AGENTS.md`、`handoff.md`、`CLAUDE.md`、`scripts/`）分層。這樣「整個資料夾複製」就等於正確安裝，通用的技能同步工具不必個別知道哪些檔案該排除；資料夾名 `rdq` 也與 `SKILL.md` 的 `name:` 一致。
 
