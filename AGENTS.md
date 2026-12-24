@@ -11,7 +11,7 @@
 
 目前無固定時程。
 
-## 目標與路線圖
+## 待辦
 
 - [x] 盤點既有 RDQ Skill、題庫與需求規格卡模板
 - [x] 完成跨 Agent 專案初始化
@@ -43,14 +43,6 @@ agent-rdq/
 
 Skill 本體集中在 `skills/rdq/`，與專案基礎建設分層——「整包複製 `skills/rdq/`」就等於正確安裝，通用同步工具不必個別知道要排除 `.git/`、`README.md` 等檔案。
 
-## 同步層級（本專案初始化至第 3 層級）
-
-| 層級 | 平台 | 位置 | 讀取時機 |
-|------|------|------|---------|
-| L1 | 本地（GDrive） | `AGENTS.md`＋`handoff.md`＋`CLAUDE.md`（橋接） | 每個 session |
-| L2 | GitHub | `https://github.com/changyiwu/agent-rdq`（公開） | 指定時 |
-| L3 | Obsidian | `agent-rdq/專案工作流程.md` | 有需要時 |
-
 ## 三個檔案的職責（依「時效性」分家，不是依「詳細程度」）
 
 | 檔案 | 時效 | 寫入方式 | 放什麼 |
@@ -65,6 +57,7 @@ Skill 本體集中在 `skills/rdq/`，與專案基礎建設分層——「整包
 
 ## 工作約定
 
+- 同步：GitHub `changyiwu/agent-rdq`（公開）；Obsidian 筆記 `agent-rdq/專案工作流程.md`。
 - 任何 Agent、任何電腦：**開工先讀 `handoff.md`，收工必更新 `handoff.md`**
 - 修改共用檔案前先讀最新內容，避免覆蓋其他 Agent 的變更
 - 所有回應與文件使用繁體中文
